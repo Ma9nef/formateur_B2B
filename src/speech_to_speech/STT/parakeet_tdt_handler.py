@@ -435,7 +435,11 @@ class ParakeetTDTSTTHandler(BaseSTTHandler):
 
     def _show_progressive_transcription(self, audio_input: np.ndarray) -> str:
         """Run progressive transcription, print to console, and return the text."""
-        result = self.streaming_handler.transcribe_incremental(audio_input)
+        streaming_handler = self.streaming_handler
+        if streaming_handler is None:
+            return ""
+
+        result = streaming_handler.transcribe_incremental(audio_input)
         rich_text = Text()
         if result.fixed_text:
             rich_text.append("Live: ", style="dim")
